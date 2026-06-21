@@ -1,0 +1,14 @@
+使用DataVec的流程：
+
+Raw Data → InputSplit → RecordReader → RecordReaderDataSetIterator → DataSet/DataSetIterator → Model.fit()
+
+
+Raw Data on Disk
+      |
+  InputSplit          <-- defines which files or records to load
+      |
+  RecordReader        <-- parses raw bytes into List<Writable> records
+      |
+  TransformProcess    <-- applies ordered transforms to each record
+      |
+  DataSetIterator     <-- batches records into DataSet for DL4J training
